@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+# next
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+# secrets — NEVER commit
+.env
+.env.*
+!.env.example
+# runtime data (spend log)
+data/
+# ffmpeg core copied at install time
+public/ffmpeg/
+# test outputs
+test-output/
+test-assets/*.mp4
+test-assets/*.wav
+# misc
+.DS_Store
+*.log
