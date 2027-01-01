@@ -4,6 +4,7 @@
 import { FFmpeg, FFFSType } from "@ffmpeg/ffmpeg";
 import type { EditSettings, SilenceOptions, VideoInfo } from "./types";
 import { parseSilenceLog } from "./segments";
+import { parseProbe } from "./probe-parse";
 import { buildRenderJob } from "./render-args";
 
 const VIDEO_DIR = "/in";
@@ -73,28 +74,10 @@ export async function mountVideo(file: File): Promise<string> {
   return `${VIDEO_DIR}/${file.name}`;
 }
 
-/** Parse `ffmpeg -i` output (works with every core build; no ffprobe needed). */
+/** Read duration, size, fps, audio and rotation from `ffmpeg -i` (no ffprobe needed). */
 export async function probe(path: string, sizeBytes: number): Promise<VideoInfo> {
   const { lines } = await run(["-i", path]);
-  const text = lines.join("\n");
-  const dur = /Duration:\s*(\d+):(\d+):([\d.]+)/.exec(text);
-  const duration = dur ? +dur[1] * 3600 + +dur[2] * 60 + parseFloat(dur[3]) : 0;
-  const vLine = lines.find((l) => /Stream #.*Video:/.test(l)) ?? "";
-  const wh = /,\s*(\d{2,5})x(\d{2,5})[\s,\[]/.exec(vLine);
-  let width = wh ? +wh[1] : 0;
-  let height = wh ? +wh[2] : 0;
-  const fpsM = /([\d.]+)\s*fps/.exec(vLine) ?? /([\d.]+)\s*tbr/.exec(vLine);
-  const rot = /rotation of (-?[\d.]+) degrees/.exec(text) ?? /rotate\s*:\s*(-?\d+)/.exec(text);
-  if (rot && Math.abs(Math.round(parseFloat(rot[1]))) % 180 === 90) [width, height] = [height, width];
-  if (!duration || !width) throw new Error("Could not read this video file. Try an MP4 (H.264) or MOV file.");
-  return {
-    duration,
-    width,
-    height,
-    fps: fpsM ? parseFloat(fpsM[1]) : 30,
-    hasAudio: lines.some((l) => /Stream #.*Audio:/.test(l)),
-    sizeBytes,
-  };
+  return parseProbe(lines, sizeBytes);
 }
 
 export async function detectSilences(path: string, duration: number, o: SilenceOptions) {

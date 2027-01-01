@@ -32,6 +32,8 @@ const fail = (m) => { console.error("FAIL:", m); process.exitCode = 1; };
 const browser = await chromium.launch({ executablePath: findChrome(), headless: true });
 const page = await browser.newPage({ viewport: { width: 1400, height: 1000 }, acceptDownloads: true });
 page.setDefaultTimeout(60_000);
+// Prove nothing is loaded from public CDNs (ffmpeg core + ONNX runtime are self-hosted).
+await page.route(/cdn\.jsdelivr\.net|unpkg\.com/, (route) => { log("BLOCKED CDN request", route.request().url()); route.abort(); });
 page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") log("browser", m.type(), m.text().slice(0, 300)); });
 page.on("pageerror", (e) => log("PAGE ERROR", e.message));
 

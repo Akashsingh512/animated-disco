@@ -5,6 +5,8 @@ import { pipeline, env } from "@huggingface/transformers";
 import { splitAtQuietPoints } from "../lib/audio-split";
 
 env.allowLocalModels = false;
+// Load the ONNX Runtime wasm from our own server (copied to /public/ort at install).
+if (env.backends.onnx.wasm) env.backends.onnx.wasm.wasmPaths = new URL("/ort/", self.location.origin).href;
 
 type Req = { type: "transcribe"; audio: Float32Array; model: string; language: string | null };
 

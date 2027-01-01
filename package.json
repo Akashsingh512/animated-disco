@@ -4,6 +4,10 @@
   "private": true,
   "scripts": {
     "postinstall": "node scripts/copy-ffmpeg-core.mjs",
+    "setup": "node scripts/copy-ffmpeg-core.mjs",
+    "test": "tsx scripts/tests/render-native.test.ts && tsx scripts/tests/plan.test.ts && tsx scripts/tests/probe.test.ts",
+    "test:e2e:lowcost": "node scripts/e2e-lowcost.mjs",
+    "mock:anthropic": "node scripts/mock-anthropic.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -30,6 +34,7 @@
     "@types/react-dom": "^19.3.0",
     "license-checker-rseidelsohn": "^6.0.0",
     "playwright-core": "^1.66.1",
+    "tsx": "^4.23.18",
     "typescript": "^7.1.2"
   }
 }
