@@ -190,6 +190,7 @@ export default function Editor() {
   function applyPlan(p: AppliedPlan) {
     setPlanKeep(p.segments);
     setRemoveSilences(p.removeSilences && !!silenceKeep);
+    if (p.removeSilences && !silenceKeep) void detectSilences();
     setAspect(p.aspect);
     setCaptionStyle(p.captionStyle);
     setUppercase(p.uppercase);
@@ -280,7 +281,14 @@ export default function Editor() {
               skillId={skillId}
               silenceKeep={silenceKeep}
               busy={disabled}
-              ensureTranscript={async () => (captions.length ? captions : (await runTranscription()) ?? [])}
+              hasMusic={!!musicFile}
+              hasLogo={!!logoFile}
+              ensureTranscript={async () => {
+                if (captions.length || !info?.hasAudio) return captions;
+                const caps = await runTranscription();
+                if (!caps) throw new Error("Transcription failed, so there is nothing to send to the AI yet.");
+                return caps;
+              }}
               onApply={applyPlan}
               onClearPlan={() => setPlanKeep(null)}
               planActive={!!planKeep}

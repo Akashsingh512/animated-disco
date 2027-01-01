@@ -31,6 +31,7 @@ const fail = (m) => { console.error("FAIL:", m); process.exitCode = 1; };
 
 const browser = await chromium.launch({ executablePath: findChrome(), headless: true });
 const page = await browser.newPage({ viewport: { width: 1400, height: 1000 }, acceptDownloads: true });
+page.setDefaultTimeout(60_000);
 page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") log("browser", m.type(), m.text().slice(0, 300)); });
 page.on("pageerror", (e) => log("PAGE ERROR", e.message));
 

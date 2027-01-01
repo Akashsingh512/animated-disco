@@ -21,3 +21,5 @@ test-assets/*.wav
 # misc
 .DS_Store
 *.log
+
+test-assets/subs.ass
