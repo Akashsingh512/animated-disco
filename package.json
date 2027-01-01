@@ -1,0 +1,35 @@
+{
+  "name": "ai-video-editor",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "postinstall": "node scripts/copy-ffmpeg-core.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "node scripts/e2e-free.mjs",
+    "licenses": "node scripts/check-licenses.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@ffmpeg/core": "^0.13.0",
+    "@ffmpeg/ffmpeg": "^0.13.0",
+    "@ffmpeg/util": "^0.13.0",
+    "@huggingface/transformers": "^4.4.0",
+    "gray-matter": "^4.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "license-checker-rseidelsohn": "^6.0.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2"
+  }
+}
